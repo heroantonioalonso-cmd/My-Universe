@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Galaxia Eterna - J Antonio & Namhy</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    background:#000;
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+    touch-action:none;
+    perspective:1500px;
+    height:100vh;
+    width:100vw;
+}
+
+/* Fondo estrellas */
+.estrellas{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+.estrella-fondo{
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    opacity:0.5;
+    animation:parpadeo 4s infinite alternate;
+}
+
+@keyframes parpadeo{
+    from{opacity:0.2;}
+    to{opacity:0.8;}
+}
+
+/* Universo */
+.universo{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform-style:preserve-3d;
+    transform-origin:center center;
+    z-index:2;
+}
+
+/* GALAXIA ESPIRAL */
+.galaxia{
+    position:absolute;
+    top:0;
+    left:0;
+    width:350px;
+    height:350px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:radial-gradient(circle at center,
+        #060512 25%,
+        #b3e0ff 10%,
+        #3399ff 25%,
+        rgba(0,0,50,0.9) 55%,
+        transparent 75%);
+    box-shadow:
+        0 0 120px #4da6ff88,
+        0 0 200px #1e90ff55;
+    overflow:hidden;
+}
+
+/* Brazos espirales */
+.galaxia::before,
+.galaxia::after{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:
+        conic-gradient(
+            from 0deg,
+            transparent 0deg,
+            rgba(173,216,230,0.3) 40deg,
+            rgba(255,255,255,0.6) 80deg,
+            transparent 120deg
+        );
+    border-radius:50%;
+    animation:giroGalaxia 25s linear infinite;
+    filter:blur(25px);
+}
+
+.galaxia::after{
+    animation-direction:reverse;
+    opacity:0.6;
+}
+
+@keyframes giroGalaxia{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.nombres{
+    font-size:1.8em;
+    text-shadow:0 0 10px #4da6ff,0 0 20px #1e90ff,0 0 40px #00ccff,0 0 60px #3399ff;
+}
+
+/* NAMHY DORADO */
+.namhy-dorado{
+    background:linear-gradient(45deg,#fff6b7,#ffd700,#ffcc00,#fff1a8);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:
+        0 0 10px #ffd700,
+        0 0 20px #ffcc00,
+        0 0 40px #ffaa00,
+        0 0 60px #ffdd55;
+    font-weight:bold;
+}
+
+/* FRASES */
+.estrella-frase{
+    position:absolute;
+    top:0;
+    left:0;
+    font-size:0.85em;
+    color:#ffd6ff;
+    text-shadow:0 0 6px #ff99ff;
+    white-space:nowrap;
+    transform-style:preserve-3d;
+}
+
+/* Estrellas fugaces */
+.shooting-star{
+    position:fixed;
+    width:3px;
+    height:120px;
+    background:linear-gradient(white,transparent);
+    transform:rotate(45deg);
+    animation:shoot 3s linear forwards;
+    z-index:5;
+}
+
+@keyframes shoot{
+    from{transform:translate(0,0) rotate(45deg); opacity:1;}
+    to{transform:translate(600px,600px) rotate(45deg); opacity:0;}
+}
+
+.random-heart{
+    position:fixed;
+    font-size:22px;
+    color:#ff0000;
+    text-shadow:0 0 10px #ff0000,0 0 20px #ff3333,0 0 30px #ff6666;
+    animation:floatUp 3s ease-out forwards;
+    z-index:5;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(0); opacity:1;}
+    to{transform:translateY(-180px); opacity:0;}
+}
+
+.mensaje-amor{
+    position:fixed;
+    font-size:2.2em;
+    color:#ff0000;
+    text-shadow:0 0 15px #ff0000,0 0 30px #ff1a1a,0 0 45px #ff4d4d,0 0 60px #ff8080;
+    animation:fadeOut 3s forwards;
+    z-index:6;
+}
+
+@keyframes fadeOut{
+    0%{opacity:0;}
+    15%{opacity:1;}
+    80%{opacity:1;}
+    100%{opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="estrellas" id="estrellas"></div>
+
+<div class="universo" id="universo">
+    <div class="galaxia">
+        <div class="nombres">
+            ♥️✨ <span class="namhy-dorado">Namhy</span> ✨♥️ <br>
+            Eres mi universo
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* Fondo estrellas */
+const fondo=document.getElementById("estrellas");
+for(let i=0;i<250;i++){
+    let s=document.createElement("div");
+    s.className="estrella-fondo";
+    let size=Math.random()*2+1;
+    s.style.width=size+"px";
+    s.style.height=size+"px";
+    s.style.top=Math.random()*100+"%";
+    s.style.left=Math.random()*100+"%";
+    fondo.appendChild(s);
+}
+
+/* FRASES */
+const frases=[
+"Eres mi destino","Contigo todo es mágico","🌹🌸🌸",
+"Tu sonrisa ilumina mi mundo","😘🥰","Mi corazón late por ti",
+"Eres mi sueño cumplido","✨♥️🫰","Siempre tú",
+"Mi lugar favorito es contigo","💗💕","Eres mi eternidad",
+"Nuestro amor es infinito","Mi cielo","🌸🌷🌺",
+"Mi corazón de melón 🍈 ♥️","Eres mi milagro","Te elegiría mil veces",
+"Mi paz eres tú","❤️‍🔥🌝❣️","Eres mi hogar","Mi universo empieza en ti",
+"Siempre juntos","♥️✨🩷🤍","Mi princesa 👸🏻✨",
+"Eres mi felicidad","Mi razón de sonreír","Te quiero",
+"Eres mi estrella","Mi mejor historia","❣️💋✨","Mi vida cambió contigo",
+"Te amo♥️","Eres mi suerte","Nuestro amor brilla","💙🩷💌","Eres mi inspiración",
+"Te amo ♥️","Mi sueño favorito","Contigo aprendí amar","Eres mi luz","🩵💖",
+"Te amo","Mi corazón es tuyo","Mi forever","Eres mi alegría","☀️❤️☀️",
+"Mi solecito","Mi alma te encontró","Nuestro destino era cruzarse",
+"Eres mi poema","Te adoro","💗✨♥️","Mi abrazo favorito","Eres mi calma",
+"Mi todo","♥️😍🫰","Mi infinito","Eres mi latido","Preciosa ✨💕",
+"Te amo más cada día💘"
+];
+
+const universo=document.getElementById("universo");
+
+let rotX=0, rotY=0, escala=1;
+let lastX=0, lastY=0;
+let dragging=false;
+let lastDistance=null;
+
+const radio=260;
+const estrellas=[];
+
+frases.forEach((frase,i)=>{
+    let e=document.createElement("div");
+    e.className="estrella-frase";
+    e.innerText=frase;
+    universo.appendChild(e);
+
+    let phi=Math.acos(-1+(2*i)/frases.length);
+    let theta=Math.sqrt(frases.length*Math.PI)*phi;
+
+    estrellas.push({elemento:e,phi,theta});
+});
+
+function actualizarTransform(){
+    universo.style.transform=
+        `translate(-50%,-50%) scale(${escala}) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+}
+actualizarTransform();
+
+function animar(){
+    estrellas.forEach(obj=>{
+        obj.theta+=0.002;
+
+        let x=radio*Math.sin(obj.phi)*Math.cos(obj.theta);
+        let y=radio*Math.sin(obj.phi)*Math.sin(obj.theta);
+        let z=radio*Math.cos(obj.phi);
+
+        let profundidad=(z+radio)/(2*radio);
+        let scale=0.5+profundidad*0.8;
+        let opacity=0.3+profundidad*0.7;
+
+        obj.elemento.style.transform=
+            `translate(-50%,-50%)
+             translate3d(${x}px,${y}px,${z}px)
+             rotateX(${-rotX}deg)
+             rotateY(${-rotY}deg)
+             scale(${scale})`;
+
+        obj.elemento.style.opacity=opacity;
+    });
+
+    requestAnimationFrame(animar);
+}
+animar();
+
+/* Sistema táctil original completo */
+
+document.addEventListener("touchstart",e=>{
+    if(e.touches.length===1){
+        dragging=true;
+        lastX=e.touches[0].clientX;
+        lastY=e.touches[0].clientY;
+
+        let touchX=lastX;
+        let touchY=lastY;
+
+        let mensaje=document.createElement("div");
+        mensaje.className="mensaje-amor";
+        mensaje.innerText="Te amo";
+        mensaje.style.left=touchX+"px";
+        mensaje.style.top=touchY+"px";
+        document.body.appendChild(mensaje);
+        setTimeout(()=>mensaje.remove(),3000);
+
+        for(let i=0;i<5;i++){
+            let star=document.createElement("div");
+            star.className="shooting-star";
+            star.style.left=(touchX+Math.random()*50-25)+"px";
+            star.style.top=(touchY+Math.random()*50-25)+"px";
+            document.body.appendChild(star);
+            setTimeout(()=>star.remove(),3000);
+        }
+
+        for(let i=0;i<8;i++){
+            let heart=document.createElement("div");
+            heart.className="random-heart";
+            heart.innerHTML="❤️";
+            heart.style.left=(touchX+Math.random()*120-60)+"px";
+            heart.style.top=(touchY+Math.random()*120-60)+"px";
+            document.body.appendChild(heart);
+            setTimeout(()=>heart.remove(),3000);
+        }
+    }
+
+    if(e.touches.length===2){
+        lastDistance=getDistance(e.touches);
+    }
+
+},{passive:false});
+
+document.addEventListener("touchmove",e=>{
+    e.preventDefault();
+
+    if(e.touches.length===1 && dragging){
+        let currentX=e.touches[0].clientX;
+        let currentY=e.touches[0].clientY;
+
+        rotY+=(currentX-lastX)*0.4;
+        rotX-=(currentY-lastY)*0.4;
+
+        lastX=currentX;
+        lastY=currentY;
+
+        actualizarTransform();
+    }
+
+    if(e.touches.length===2){
+        let newDistance=getDistance(e.touches);
+        if(lastDistance){
+            escala+=(newDistance-lastDistance)*0.002;
+            escala=Math.min(Math.max(.6,escala),2.5);
+            actualizarTransform();
+        }
+        lastDistance=newDistance;
+    }
+
+},{passive:false});
+
+document.addEventListener("touchend",()=>{
+    dragging=false;
+    lastDistance=null;
+});
+
+function getDistance(t){
+    let dx=t[0].clientX-t[1].clientX;
+    let dy=t[0].clientY-t[1].clientY;
+    return Math.sqrt(dx*dx+dy*dy);
+}
+
+</script>
+
+</body>
+</html>
